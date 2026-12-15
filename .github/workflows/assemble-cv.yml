@@ -1,0 +1,33 @@
+name: assemble-cv
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rebuild the CV pdf from the base64 parts
+        run: |
+          set -e
+          mkdir -p assets
+          cat .pdfparts/part-* | base64 -d > assets/youssef-cv.pdf
+          ls -l assets/youssef-cv.pdf
+
+      - name: Commit the pdf and remove the temporary parts
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/youssef-cv.pdf
+          git commit -m "Add CV pdf"
+          git rm -r --quiet .pdfparts
+          git rm --quiet .github/workflows/assemble-cv.yml
+          git commit -m "Remove temporary upload parts"
+          git push
