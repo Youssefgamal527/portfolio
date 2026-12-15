@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef Gamal · AI Engineer</title>
+<meta name="description" content="Youssef Gamal Mowafy: AI engineer and computer science student. Machine learning systems, LLM applications and the deployment around them.">
+<meta name="theme-color" content="#06070a">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Youssef Gamal · AI Engineer">
+<meta property="og:description" content="Machine learning systems, LLM applications, and the engineering around them.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23c8f24d' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Youssef Gamal, home">
+    <span class="brand__mark" aria-hidden="true">YG</span>
+    <span class="brand__name">Youssef Gamal</span>
+  </a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#lab">Lab</a>
+    <a href="#work">Work</a>
+    <a href="#track">Track</a>
+    <a href="#stack">Stack</a>
+    <a class="nav__cta" href="#contact">Contact</a>
+  </nav>
+  <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+</header>
+
+<div class="menu" id="mobileMenu" hidden>
+  <a href="#about">About</a>
+  <a href="#lab">Lab</a>
+  <a href="#work">Work</a>
+  <a href="#track">Track</a>
+  <a href="#stack">Stack</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<main>
+  <!-- ───────────────────────── hero ───────────────────────── -->
+  <section class="hero" id="top">
+    <div class="hero__grid wrap">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span id="heroEyebrow">AI Engineer</span></p>
+        <h1 class="hero__name">
+          <span>Youssef</span>
+          <span class="hero__name2">Gamal</span>
+        </h1>
+        <p class="hero__lede" id="heroLede"></p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#work">See the work</a>
+          <a class="btn btn--ghost" href="#lab">Run the model <span aria-hidden="true">↓</span></a>
+        </div>
+        <dl class="quick" id="quickFacts"></dl>
+      </div>
+
+      <aside class="live" aria-label="Live training demo: a small neural network learning a two-spiral dataset">
+        <div class="live__head">
+          <span class="live__tag"><i class="pulse" aria-hidden="true"></i>training live</span>
+          <span class="live__meta" id="liveMeta">mlp 2→10→1</span>
+        </div>
+        <div class="live__canvas">
+          <canvas id="heroCanvas" role="img" aria-label="Animated decision boundary of a neural network training on two interleaved spirals"></canvas>
+        </div>
+        <div class="live__foot">
+          <div class="stat"><b id="heroEpoch">0</b><span>epoch</span></div>
+          <div class="stat"><b id="heroLoss">—</b><span>loss</span></div>
+          <div class="stat"><b id="heroAcc">—</b><span>accuracy</span></div>
+          <canvas id="heroSpark" class="spark" aria-hidden="true"></canvas>
+        </div>
+        <p class="live__note">No video, no GIF. A real 2-layer network, backprop in plain JavaScript. <a href="#lab">Open the lab →</a></p>
+      </aside>
+    </div>
+    <div class="hero__scroll" aria-hidden="true"><span>scroll</span><i></i></div>
+  </section>
+
+  <!-- ───────────────────────── about ───────────────────────── -->
+  <section class="section" id="about">
+    <div class="wrap sec">
+      <div class="sec__label">
+        <span class="sec__num">01</span>
+        <span class="sec__kicker">About</span>
+      </div>
+      <div class="sec__body">
+        <h2 class="h2 reveal">Machine learning, <em>shipped</em>.</h2>
+        <div class="prose reveal" id="aboutProse"></div>
+        <dl class="facts reveal" id="factList"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── lab ───────────────────────── -->
+  <section class="section section--lab" id="lab">
+    <div class="wrap sec">
+      <div class="sec__label">
+        <span class="sec__num">02</span>
+        <span class="sec__kicker">The lab</span>
+      </div>
+      <div class="sec__body">
+        <h2 class="h2 reveal">Train a network <em>here</em>.</h2>
+        <p class="lede reveal">Pick a dataset, change the width of the hidden layer, then click inside the plot to drop your own points and watch the boundary bend around them. Every pixel of this plot comes from a two-layer perceptron trained with Adam, running live in this tab.</p>
+
+        <div class="lab reveal">
+          <div class="lab__stage">
+            <canvas id="labCanvas" role="img" aria-label="Interactive decision boundary. Click to add data points."></canvas>
+            <span class="lab__hint" id="labHint">click to add a point</span>
+          </div>
+          <div class="lab__panel">
+            <div class="ctl">
+              <span class="ctl__label">Dataset</span>
+              <div class="seg" id="datasetSeg" role="group" aria-label="Dataset">
+                <button type="button" data-dataset="spiral" aria-pressed="true">spiral</button>
+                <button type="button" data-dataset="circles" aria-pressed="false">circles</button>
+                <button type="button" data-dataset="xor" aria-pressed="false">xor</button>
+              </div>
+            </div>
+            <div class="ctl">
+              <label class="ctl__label" for="hiddenRange">Hidden units <b id="hiddenOut">10</b></label>
+              <input id="hiddenRange" type="range" min="2" max="16" step="1" value="10">
+            </div>
+            <div class="ctl">
+              <span class="ctl__label">Learning rate</span>
+              <div class="seg" id="lrSeg" role="group" aria-label="Learning rate">
+                <button type="button" data-lr="0.01">0.01</button>
+                <button type="button" data-lr="0.03" aria-pressed="true">0.03</button>
+                <button type="button" data-lr="0.06">0.06</button>
+              </div>
+            </div>
+            <div class="ctl">
+              <span class="ctl__label">Point to place</span>
+              <div class="seg" id="classSeg" role="group" aria-label="Class to place">
+                <button type="button" data-class="0" aria-pressed="true"><i class="sw sw--0"></i>class 0</button>
+                <button type="button" data-class="1" aria-pressed="false"><i class="sw sw--1"></i>class 1</button>
+              </div>
+            </div>
+            <div class="lab__actions">
+              <button class="btn btn--small" id="playBtn" type="button" aria-pressed="true">Pause</button>
+              <button class="btn btn--small btn--ghost" id="resetBtn" type="button">Reset</button>
+            </div>
+            <dl class="readout">
+              <div><dt>epoch</dt><dd id="labEpoch">0</dd></div>
+              <div><dt>loss</dt><dd id="labLoss">—</dd></div>
+              <div><dt>accuracy</dt><dd id="labAcc">—</dd></div>
+              <div><dt>parameters</dt><dd id="labParams">—</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="fineprint reveal">Hand-written in ~120 lines of vanilla JS: forward pass, backprop, momentum, cross-entropy. No libraries, no network calls, no tracking.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── work ───────────────────────── -->
+  <section class="section" id="work">
+    <div class="wrap sec">
+      <div class="sec__label">
+        <span class="sec__num">03</span>
+        <span class="sec__kicker">Selected work</span>
+      </div>
+      <div class="sec__body">
+        <h2 class="h2 reveal">Systems, not <em>notebooks</em>.</h2>
+        <div id="projectList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── track ───────────────────────── -->
+  <section class="section" id="track">
+    <div class="wrap sec">
+      <div class="sec__label">
+        <span class="sec__num">04</span>
+        <span class="sec__kicker">Track</span>
+      </div>
+      <div class="sec__body">
+        <h2 class="h2 reveal">Where I've <em>been</em>.</h2>
+        <ol class="track" id="trackList"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── stack ───────────────────────── -->
+  <section class="section" id="stack">
+    <div class="wrap sec">
+      <div class="sec__label">
+        <span class="sec__num">05</span>
+        <span class="sec__kicker">Stack</span>
+      </div>
+      <div class="sec__body">
+        <h2 class="h2 reveal">What I <em>use</em>.</h2>
+        <div class="stack" id="stackList"></div>
+        <div class="aside-card reveal" id="studioCard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── contact ───────────────────────── -->
+  <section class="section section--contact" id="contact">
+    <div class="wrap sec">
+      <div class="sec__label">
+        <span class="sec__num">06</span>
+        <span class="sec__kicker">Contact</span>
+      </div>
+      <div class="sec__body">
+        <h2 class="h2 h2--big reveal">Let's build something<br><em>that learns</em>.</h2>
+        <p class="lede reveal" id="contactLede"></p>
+        <div class="contact__actions reveal">
+          <a class="btn btn--primary btn--large btn--email" id="mailBtn" href="#">Email me</a>
+          <a class="btn btn--ghost btn--large" id="resumeBtn" href="assets/youssef-cv.pdf" download="Youssef-Gamal-Mowafy-CV.pdf" target="_blank" rel="noopener" hidden>Download CV</a>
+        </div>
+        <ul class="socials reveal" id="socialList"></ul>
+      </div>
+    </div>
+    <footer class="foot">
+      <div class="wrap foot__inner">
+        <span id="footLeft">© <span id="year">2026</span> Youssef Gamal Mowafy</span>
+        <span id="footRight">Hand-built HTML, CSS and JS · no frameworks</span>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<noscript><p style="padding:24px;color:#eae7df;background:#06070a">This site renders its content with a little JavaScript. Enable it to see the work.</p></noscript>
+
+<script src="js/content.js"></script>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
